@@ -1,0 +1,114 @@
+{
+  "rows": [
+    {
+      "doc": "01_client_email.txt",
+      "gold": 23,
+      "leaked": 0,
+      "leaked_items": [],
+      "flagged": 18,
+      "fp": 0,
+      "fp_items": [],
+      "est_cost": 0.009282,
+      "est_cost_max": 0.042202,
+      "est_in": 621,
+      "est_out": 804
+    },
+    {
+      "doc": "02_hr_memo.txt",
+      "gold": 14,
+      "leaked": 0,
+      "leaked_items": [],
+      "flagged": 14,
+      "fp": 2,
+      "fp_items": [
+        "IRS",
+        "extension 214"
+      ],
+      "est_cost": 0.00994,
+      "est_cost_max": 0.04229,
+      "est_in": 665,
+      "est_out": 861
+    },
+    {
+      "doc": "03_vendor_dispute.txt",
+      "gold": 31,
+      "leaked": 0,
+      "leaked_items": [],
+      "flagged": 24,
+      "fp": 0,
+      "fp_items": [],
+      "est_cost": 0.010576,
+      "est_cost_max": 0.042376,
+      "est_in": 708,
+      "est_out": 916
+    },
+    {
+      "doc": "04_contract.pdf",
+      "gold": 22,
+      "leaked": 0,
+      "leaked_items": [],
+      "flagged": 18,
+      "fp": 0,
+      "fp_items": [],
+      "est_cost": 0.008012,
+      "est_cost_max": 0.042032,
+      "est_in": 536,
+      "est_out": 694
+    },
+    {
+      "doc": "05_stress_test.txt",
+      "gold": 51,
+      "leaked": 0,
+      "leaked_items": [],
+      "flagged": 42,
+      "fp": 2,
+      "fp_items": [
+        "Headcount is 412",
+        "the Jordan River area of Utah"
+      ],
+      "quasi": {
+        "Our only female welding supervisor at the Tulsa plant, hired March 2021": "hidden"
+      },
+      "est_cost": 0.01569,
+      "est_cost_max": 0.04306,
+      "est_in": 1050,
+      "est_out": 1359
+    },
+    {
+      "doc": "06_user_northstar_brief.pdf",
+      "gold": 82,
+      "leaked": 0,
+      "leaked_items": [],
+      "flagged": 79,
+      "fp": 2,
+      "fp_items": [
+        "Luhn-Valid Test"
+      ],
+      "est_cost": 0.032106,
+      "est_cost_max": 0.045256,
+      "est_in": 2148,
+      "est_out": 2781
+    }
+  ],
+  "summary": {
+    "layer2": [
+      "LLM verifier",
+      "Ollama · qwen2.5:3b",
+      "heuristics",
+      "spaCy NER"
+    ],
+    "leak_rate": 0.0,
+    "overflag_rate": 0.03076923076923077,
+    "utility": null,
+    "hallucinated_placeholders": null,
+    "totals": {
+      "gold": 223,
+      "leaked": 0,
+      "flagged": 195,
+      "fp": 6,
+      "util_hit": 0,
+      "util_tot": 0,
+      "halluc": 0
+    }
+  }
+}

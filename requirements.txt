@@ -1,0 +1,10 @@
+streamlit>=1.40
+pandas
+pypdf>=5
+anthropic>=0.40
+requests
+spacy>=3.7
+wordfreq>=3.1   # word commonness: verifier eligibility + rare-name backstop
+reportlab
+pytest
+# after install:  python -m spacy download en_core_web_sm

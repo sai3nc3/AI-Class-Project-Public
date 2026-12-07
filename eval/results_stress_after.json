@@ -1,0 +1,48 @@
+{
+  "rows": [
+    {
+      "doc": "05_stress_test.txt",
+      "gold": 51,
+      "leaked": 0,
+      "leaked_items": [],
+      "flagged": 40,
+      "fp": 0,
+      "fp_items": [],
+      "quasi": {
+        "Our only female welding supervisor at the Tulsa plant, hired March 2021": "still visible"
+      },
+      "est_cost": 0.015854,
+      "est_cost_max": 0.043104,
+      "est_in": 1072,
+      "est_out": 1371,
+      "util": "6/6",
+      "halluc": 0,
+      "cost": 0.02151,
+      "act_in": 1110,
+      "act_out": 1929,
+      "missed_facts": [],
+      "truncated": false
+    }
+  ],
+  "summary": {
+    "layer2": [
+      "Ollama · qwen2.5:3b",
+      "heuristics",
+      "spaCy NER"
+    ],
+    "leak_rate": 0.0,
+    "overflag_rate": 0.0,
+    "utility": 1.0,
+    "hallucinated_placeholders": 0,
+    "totals": {
+      "gold": 51,
+      "leaked": 0,
+      "flagged": 40,
+      "fp": 0,
+      "util_hit": 6,
+      "util_tot": 6,
+      "halluc": 0,
+      "cost": 0.02151
+    }
+  }
+}

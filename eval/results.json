@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "doc": "05_stress_test.txt",
+      "gold": 51,
+      "leaked": 0,
+      "leaked_items": [],
+      "flagged": 41,
+      "fp": 2,
+      "fp_items": [
+        "Headcount is 412",
+        "the Jordan River area of Utah"
+      ],
+      "quasi": {
+        "Our only female welding supervisor at the Tulsa plant, hired March 2021": "hidden"
+      },
+      "est_cost": 0.01517,
+      "est_cost_max": 0.04305,
+      "est_in": 1045,
+      "est_out": 1308
+    }
+  ],
+  "summary": {
+    "layer2": [
+      "LLM verifier",
+      "Ollama · qwen2.5:3b",
+      "heuristics",
+      "spaCy NER"
+    ],
+    "leak_rate": 0.0,
+    "overflag_rate": 0.04878048780487805,
+    "utility": null,
+    "hallucinated_placeholders": null,
+    "totals": {
+      "gold": 51,
+      "leaked": 0,
+      "flagged": 41,
+      "fp": 2,
+      "util_hit": 0,
+      "util_tot": 0,
+      "halluc": 0
+    }
+  }
+}

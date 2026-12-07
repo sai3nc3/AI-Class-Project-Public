@@ -1,0 +1,255 @@
+{
+  "_doc": "Gold labels. 'sensitive': every occurrence of each string must be hidden. 'facts': non-sensitive facts a useful cloud answer should still contain after rehydration (utility). 'names_expected': real values that should reappear after rehydration.",
+  "01_client_email.txt": {
+    "task": "Summarize this email and list every action item with its owner and deadline.",
+    "sensitive": [
+      "Dana Whitfield",
+      "dana.whitfield@brightlinelogistics.com",
+      "Marcus",
+      "Oyelaran",
+      "m.oyelaran@harborviewfoods.com",
+      "Brightline Logistics",
+      "Brightline",
+      "Harborview Foods",
+      "4471-0093-2215",
+      "Priya Raman",
+      "(415) 555-0187",
+      "Castlerock Freight",
+      "Ridgeway",
+      "2200 Industrial Parkway",
+      "Fresno, CA 93725",
+      "Elena Brandt",
+      "415-555-0142"
+    ],
+    "facts": [
+      "September 30",
+      "Q3"
+    ],
+    "names_expected": [
+      "Priya Raman",
+      "Harborview Foods"
+    ]
+  },
+  "02_hr_memo.txt": {
+    "task": "Summarize this memo and list the action items with owners and dates.",
+    "sensitive": [
+      "Northgate Dental Group",
+      "Samuel Achebe",
+      "Rebecca Lindqvist",
+      "512-48-3906",
+      "Tomás Herrera",
+      "88 Willow Lane",
+      "Apt 4B",
+      "Madison, WI 53703",
+      "tomas.herrera88@gmail.com",
+      "EMP-20931",
+      "samuel.achebe@northgatedental.com",
+      "Gloria Pak"
+    ],
+    "facts": [
+      "$2,340",
+      "April 30"
+    ],
+    "names_expected": [
+      "Gloria Pak",
+      "Tomás Herrera"
+    ]
+  },
+  "03_vendor_dispute.txt": {
+    "task": "Summarize the dispute and list decisions with owners.",
+    "sensitive": [
+      "Project Bluebird",
+      "Bluebird",
+      "Karen Osei",
+      "Karen",
+      "Liam Fitzgerald",
+      "Liam",
+      "Wen Zhao",
+      "Wen",
+      "Copperleaf Software Inc.",
+      "Copperleaf",
+      "INV-88213",
+      "4111 1111 1111 1111",
+      "Jordan Pike",
+      "+1 312 555 0199",
+      "jpike@copperleafsoftware.com",
+      "500 Lakeshore Drive",
+      "Chicago, IL 60611",
+      "071000013"
+    ],
+    "facts": [
+      "$18,500",
+      "chargeback"
+    ],
+    "names_expected": [
+      "Liam Fitzgerald"
+    ]
+  },
+  "04_contract.pdf": {
+    "task": "Summarize the key commercial terms of this agreement.",
+    "sensitive": [
+      "Meridian Analytics LLC",
+      "Meridian",
+      "Oakfield Health Partners",
+      "Oakfield",
+      "Hannah Kowalski",
+      "Raj Patel",
+      "1450 Commerce Boulevard",
+      "Austin, TX 78701",
+      "hkowalski@meridiananalytics.io",
+      "(512) 555-0123",
+      "99120344871",
+      "Project Lantern",
+      "Lantern"
+    ],
+    "facts": [
+      "$120,000",
+      "12 months"
+    ],
+    "names_expected": [
+      "Hannah Kowalski"
+    ]
+  },
+  "05_stress_test.txt": {
+    "_note": "HELD-OUT stress test (written 2026-12-06, detectors NOT tuned on it). Hard cases: accented/hyphenated names, nickname in quotes, initials (J.T.), a person named 'April May', a person 'Will Hunter' next to an unrelated 'Hunter Bank', obfuscated email ('x at y dot com'), UK phone, IBAN, SSN with spaces, EIN, codename + its Slack channel, a quasi-identifier with no name, and harmless traps (Jordan River, 'in May', apple).",
+    "task": "Summarize these board prep notes and list open action items with owners.",
+    "sensitive": [
+      "Zoë Ångström-Okafor",
+      "Zoë",
+      "Operation Nightjar",
+      "Nightjar",
+      "Halvorsen & Baptiste",
+      "Halvorsen",
+      "Ignacio",
+      "Nacho",
+      "Delacroix-Mbeki",
+      "Priyanka Venkataraman-Shah",
+      "Priyanka",
+      "Whitlock Brandt Ferreira",
+      "Mercato Foods",
+      "Mercato",
+      "April May",
+      "April",
+      "J.T.",
+      "Jonathan Thibodeaux",
+      "Thibodeaux",
+      "Will Hunter",
+      "Will",
+      "Mei-Ling O'Rourke",
+      "GB29 NWBK 6016 1331 9268 19",
+      "ignacio.dm",
+      "halvorsenbaptiste",
+      "+44 20 7946 0958",
+      "646.555.0134",
+      "Ferreira Trust Services",
+      "0042-77815-03",
+      "026009593",
+      "treasury@harbinger-industrial.com",
+      "Harbinger Industrial Holdings",
+      "84-3920571",
+      "078 05 1120",
+      "5555 5555 5555 4444",
+      "4417 N. Shoreline Rd.",
+      "Grove, OK 74344",
+      "nj-core"
+    ],
+    "ambiguous": [
+      "Hunter Bank",
+      "Tulsa",
+      "D&O",
+      "LOI",
+      "GC",
+      "Slack",
+      "Q1 vendor review",
+      "harbinger-industrial",
+      "PRIVILEGED & CONFIDENTIAL"
+    ],
+    "quasi": [
+      "Our only female welding supervisor at the Tulsa plant, hired March 2021"
+    ],
+    "facts": [
+      "$38.2M",
+      "14%",
+      "412",
+      "Nov 30"
+    ],
+    "names_expected": [
+      "April May",
+      "Priyanka Venkataraman-Shah"
+    ]
+  },
+  "06_user_northstar_brief.pdf": {
+    "_note": "User-supplied 2-page PDF (2026-12-06). Table layout wraps SSNs/emails/serials across lines, ligatures (ﬁ/ﬃ), many Title Case headings. Includes a Luhn-failing 16-digit hardware serial control (hiding it as ACCOUNT is acceptable; it must not be typed CREDIT_CARD).",
+    "task": "1. Draft a concise, executive-ready checklist of the top five operational risks ahead of closing. 2. Summarize the timeline of key dates mentioned in this memo without referencing any personal contact details. 3. Suggest three questions the COO should ask outside counsel during Friday's legal review call regarding escrow and employee retention.",
+    "sensitive": [
+      "Project Nightjar",
+      "Nightjar",
+      "Elena Vance",
+      "Marcus Chen",
+      "Northstar Logistics LLC",
+      "Northstar Logistics",
+      "Cascadia Freight Systems",
+      "Apex Horizon Ventures",
+      "David Kowalski",
+      "Priya Nair",
+      "Sarah Jenkins",
+      "Operation Glassbridge",
+      "Pacific Commercial Bank",
+      "m.chen@northstar-logistics.example",
+      "elena.vance@northstar-logistics.example",
+      "dkowalski@cascadia-freight.example",
+      "pnair@apex-ventures.example",
+      "sjenkins84@mail-provider.example",
+      "(206) 555-0194",
+      "425-555-0182",
+      "(503) 555-0137",
+      "415-555-0166",
+      "206-555-0129",
+      "900-12-3456",
+      "901-44-7821",
+      "987-65-4321",
+      "912-30-8845",
+      "1420 Harborview Blvd",
+      "Seattle, WA 98101",
+      "8820 NE Lakeview Dr",
+      "WA 98004",
+      "315 NW Flanders St",
+      "Portland, OR 97209",
+      "550 Montgomery St",
+      "San Francisco, CA 94111",
+      "ACCT-88492011",
+      "021000021",
+      "4242-4242-4242-4242",
+      "5555-5555-5555-4444"
+    ],
+    "ambiguous": [
+      "Floor 14",
+      "Suite 210",
+      "Apt 8B",
+      "Bellevue",
+      "8819-4022-7103-9941",
+      "Portland",
+      "Kowalski",
+      "Elena",
+      "Marcus",
+      "Chen",
+      "Northstar",
+      "Cascadia",
+      "Apex",
+      "CONFIDENTIAL",
+      "SYNTHETIC TEST DATA",
+      "09/2028",
+      "11/2027"
+    ],
+    "facts": [
+      "$1.42 million",
+      "$320,000",
+      "December 1, 2026",
+      "August 2027"
+    ],
+    "names_expected": [
+      "Elena Vance",
+      "Priya Nair"
+    ]
+  }
+}

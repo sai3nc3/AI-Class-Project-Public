@@ -1,0 +1,23 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local runtime state (never publish)
+logs/
+.airlock_onboarded
+
+# Secrets / API keys (never publish)
+.env
+.env.*
+*.key
+*.pem
+secrets*
+credentials*
+**/Anthropic/credentials/
+
+# Obsidian vault and notes (kept private)
+AI Class Project/
+.obsidian/
+*.canvas

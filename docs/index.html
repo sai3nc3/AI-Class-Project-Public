@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Airlock</title>
+<meta name="description" content="A local privacy proxy that hides sensitive data on your machine before anything reaches a cloud AI, then restores it locally.">
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --text: #1d1d1b; --muted: #5f5e58; --line: #e4e1d8;
+    --accent: #c8402f; --accent-soft: #f8e7e3; --good: #1f7a4d; --good-soft: #e3f3ea;
+    --warn: #8a5a00; --warn-soft: #fbf0d9; --code: #f2efe8;
+    --person: #f6c344; --company: #7cc4fa; --email: #b49cf5; --phone: #8ee08e; --ssn: #ff8b7f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151513; --surface: #1d1d1a; --text: #ecebe6; --muted: #a8a69c; --line: #34332e;
+      --accent: #ff7a63; --accent-soft: #3a211c; --good: #6fd39f; --good-soft: #1b2e24;
+      --warn: #f3c15a; --warn-soft: #332a17; --code: #26251f;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 0 16px 64px; }
+  a { color: var(--accent); }
+  h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
+  h2 { font-size: 1.6rem; margin: 64px 0 12px; }
+  h3 { font-size: 1.1rem; margin: 0 0 6px; }
+  p { margin: 0 0 14px; }
+  code { background: var(--code); padding: 1px 6px; border-radius: 4px; font-size: .9em; }
+  pre { background: var(--code); padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .85rem; line-height: 1.5; }
+  .muted { color: var(--muted); }
+
+  header.hero { padding: 72px 0 24px; }
+  .eyebrow { color: var(--accent); font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 8px 0 14px; }
+  .hero p.lede { font-size: 1.2rem; color: var(--muted); max-width: 720px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid var(--line); color: var(--text); background: var(--surface); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .demo { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-top: 36px; }
+  .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .demo-grid > div { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; line-height: 1.7; }
+  .demo .label { font-family: inherit; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }
+  mark { color: #111; border-radius: 3px; padding: 0 3px; }
+  .m-person { background: var(--person); } .m-company { background: var(--company); }
+  .m-email { background: var(--email); } .m-phone { background: var(--phone); } .m-ssn { background: var(--ssn); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .card .num { color: var(--accent); font-weight: 800; font-size: .85rem; }
+
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  ol.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px 12px 56px; position: relative; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 800; display: grid; place-items: center; font-size: .85rem; }
+
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: .95rem; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  .bad { color: var(--accent); font-weight: 700; } .ok { color: var(--good); font-weight: 700; }
+  .table-wrap { overflow-x: auto; }
+
+  .note { border-left: 4px solid var(--warn); background: var(--warn-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; }
+  .note.good { border-color: var(--good); background: var(--good-soft); }
+  ul.tight { margin: 0; padding-left: 20px; } ul.tight li { margin-bottom: 6px; }
+  footer { border-top: 1px solid var(--line); margin-top: 72px; padding-top: 18px; color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 760px) {
+    .demo-grid, .cards, .shots { grid-template-columns: 1fr; }
+    header.hero { padding-top: 48px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <div class="eyebrow">Class project · Local privacy proxy</div>
+  <h1>The Airlock</h1>
+  <p class="lede">Use powerful cloud AI on sensitive business documents without the sensitive parts
+  ever leaving your computer. Names, numbers and accounts are swapped for placeholders locally,
+  a human approves exactly what goes out, and real values are restored locally when the answer comes back.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/sai3nc3/AI-Class-Project-Public">View the code on GitHub</a>
+    <a class="btn" href="#run">Run it yourself</a>
+  </div>
+
+  <div class="demo" aria-label="Example of a redacted document">
+    <div class="demo-grid">
+      <div>
+        <div class="label">On your computer</div>
+        From: <mark class="m-person">Dana Whitfield</mark> &lt;<mark class="m-email">dana.whitfield@brightline…</mark>&gt;<br>
+        …our merger with <mark class="m-company">Castlerock Freight</mark>…<br>
+        Her cell is <mark class="m-phone">(415) 555-0187</mark>.<br>
+        SSN on file: <mark class="m-ssn">512-48-3906</mark>
+      </div>
+      <div>
+        <div class="label">What the cloud AI sees</div>
+        From: <mark class="m-person">[PERSON_1]</mark> &lt;<mark class="m-email">[EMAIL_1]</mark>&gt;<br>
+        …our merger with <mark class="m-company">[COMPANY_4]</mark>…<br>
+        Her cell is <mark class="m-phone">[PHONE_1]</mark>.<br>
+        SSN on file: <mark class="m-ssn">[SSN_1]</mark>
+      </div>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:10px;font-size:.9rem">Illustrative example. All data on this page is invented test data.</p>
+</header>
+
+<h2>The problem</h2>
+<p>Small and mid-sized businesses want frontier AI but can't risk client data. Today they pick one of three bad options:</p>
+<div class="cards">
+  <div class="card"><div class="num">OPTION 1</div><h3>Small local models</h3><p class="muted">Private, but noticeably weaker answers.</p></div>
+  <div class="card"><div class="num">OPTION 2</div><h3>Cloud AI as-is</h3><p class="muted">Great answers, but sensitive data leaves the building.</p></div>
+  <div class="card"><div class="num">OPTION 3</div><h3>No AI at all</h3><p class="muted">Safe, and slowly falling behind.</p></div>
+</div>
+<p style="margin-top:14px">The Airlock is a fourth option: keep the secrets local and send the cloud only what it needs to reason.</p>
+
+<h2>How it works</h2>
+<ol class="steps">
+  <li><strong>Detect locally in two layers.</strong> Pattern rules with checksum validation catch emails, phones, SSNs, cards and account numbers. A small local AI model (via Ollama) plus spaCy catches names, companies and project codenames.</li>
+  <li><strong>Swap for consistent placeholders.</strong> The same person is always the same placeholder. "J.T.", "Jonathan Thibodeaux" and "Mr. Thibodeaux's" all become <code>[PERSON_5]</code>, so the cloud AI can still follow who is who.</li>
+  <li><strong>A human reviews it.</strong> Original and outgoing text side by side. Double-click any redaction to release just that one occurrence, after a confirmation. Sending stays locked until you affirm you reviewed it.</li>
+  <li><strong>Last check, then send.</strong> The pattern rules re-run on the exact outgoing text, and any leftover original value hard-blocks the send. The approval is tied to a fingerprint of the exact text.</li>
+  <li><strong>Restore locally.</strong> Placeholders in the answer are swapped back to real values on your machine. Placeholders the AI invents are flagged, never guessed.</li>
+</ol>
+
+<h2>What it looks like</h2>
+<div class="shots">
+  <figure><img src="assets/review.png" alt="Side-by-side review: original document with highlights on the left, placeholder version on the right" loading="lazy"><figcaption>Side-by-side review. Left stays local; right is all the cloud sees.</figcaption></figure>
+  <figure><img src="assets/unredact-dialog.png" alt="Confirmation dialog asking whether to unredact a single name" loading="lazy"><figcaption>Double-click a redaction to release one occurrence, after confirming.</figcaption></figure>
+  <figure><img src="assets/affirm.png" alt="Cost estimate and required review affirmation above the Approve and Send button" loading="lazy"><figcaption>Local cost estimate, then a required affirmation before sending.</figcaption></figure>
+  <figure><img src="assets/setup.png" alt="Setup page with provider choice, sign-in options and reference links" loading="lazy"><figcaption>Setup: choose the AI provider; keys stay in memory only.</figcaption></figure>
+</div>
+
+<h2>Results</h2>
+<p>Measured on synthetic business documents with labelled sensitive items. A <strong>leak</strong> is a sensitive item that reached the outgoing text. <strong>Over-flagging</strong> is a harmless phrase hidden unnecessarily.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Test</th><th>Leak rate</th><th>Over-flag rate</th></tr></thead>
+  <tbody>
+    <tr><td>Stress-test document the detectors had never seen</td><td class="bad">9.8% (5 of 51)</td><td>14.9%</td></tr>
+    <tr><td>Hand-made 2-page PDF with tables</td><td class="bad">6.1% (5 of 82)</td><td>21.7%</td></tr>
+    <tr><td>All 6 documents after fixes</td><td class="ok">0.0% (0 of 223)</td><td>3.1%</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="note">
+  <strong>Read these honestly.</strong> The first two rows are the real measure of unseen documents. The
+  detectors were then fixed against those same documents, so the 0% shows the fixes work but is not
+  an independent accuracy score.
+</div>
+<p>With Claude Sonnet, answers contained <strong>100% of the expected facts</strong>, no placeholders were invented, and each document cost about <strong>1–2¢</strong>.</p>
+
+<h2>What testing taught us</h2>
+<ul class="tight">
+  <li><strong>The last-check backstop missed every unseen leak.</strong> Initials ("J.T."), an email written as "name at company dot com", and a Slack channel named after a codename all passed the pattern rules.</li>
+  <li><strong>PDF tables split SSNs across lines.</strong> "900-12-↵3456" matched no pattern until wrapped text was rejoined.</li>
+  <li><strong>The local AI had been silently contributing nothing</strong> on longer documents: its replies were cut off and discarded without a warning.</li>
+  <li><strong>The cost estimate was 2.4× too low</strong> on a complex document, because answers grow with the document. It now scales with length and warns if an answer gets cut off.</li>
+  <li>Several of these were found by a <strong>human testing a realistic document</strong>, after every automated test had passed.</li>
+</ul>
+
+<h2 id="run">Run it yourself</h2>
+<p>The Airlock runs on <em>your</em> computer by design: a hosted version would mean uploading the sensitive document to someone else's server. This page only describes it.</p>
+<pre><code>git clone https://github.com/sai3nc3/AI-Class-Project-Public
+cd AI-Class-Project-Public
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m spacy download en_core_web_sm
+winget install Ollama.Ollama ; ollama pull qwen2.5:3b     # recommended local model
+.\.venv\Scripts\streamlit.exe run app.py                 # then open http://localhost:8501</code></pre>
+<p class="muted">Windows shown; on macOS/Linux use <code>python3 -m venv .venv</code> and <code>.venv/bin/…</code>. On the setup page, choose Claude (via the Anthropic CLI login or an API key), OpenAI, Gemini, or offline demo mode.</p>
+<div class="note good"><strong>Cost disclaimer:</strong> the API cost analysis was calibrated with Anthropic Claude Sonnet cost estimates ($2 / $10 per million input / output tokens). Other providers are priced at Sonnet rates and are not calibrated.</div>
+
+<h2>Limitations</h2>
+<ul class="tight">
+  <li>No OCR: scanned PDFs without a text layer are flagged and not scanned.</li>
+  <li>Descriptions that identify someone without naming them ("our only female welding supervisor in Tulsa, hired March 2021") are not reliably caught. That's what the human review is for.</li>
+  <li>OpenAI and Gemini support follows their public APIs but hasn't been tested with live keys.</li>
+  <li>This is a class-project MVP, not a certified compliance tool.</li>
+</ul>
+
+<footer>
+  The Airlock · Claude 101 class project · Built with Claude Code ·
+  <a href="https://github.com/sai3nc3/AI-Class-Project-Public">Source on GitHub</a>
+</footer>
+</main>
+</body>
+</html>

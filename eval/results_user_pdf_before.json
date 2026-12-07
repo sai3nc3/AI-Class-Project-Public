@@ -1,0 +1,62 @@
+{
+  "rows": [
+    {
+      "doc": "06_user_northstar_brief.pdf",
+      "gold": 82,
+      "leaked": 5,
+      "leaked_items": [
+        "dkowalski@cascadia-freight.example",
+        "900-12-3456",
+        "901-44-7821",
+        "987-65-4321",
+        "912-30-8845"
+      ],
+      "flagged": 92,
+      "fp": 20,
+      "fp_items": [
+        "Backup Procurement Card",
+        "Client Billing Audit",
+        "Corporate Development",
+        "Corporate Travel & Filing Card",
+        "Financial Accounts & Escrow Instructions",
+        "Founder",
+        "Key",
+        "Key Personnel & Stakeholder Directory",
+        "Name & Role Contact Information Tax ID",
+        "Non-Sensitive Control",
+        "Operating",
+        "Operating Oﬃcer",
+        "Pacific",
+        "Preliminary Due Diligence",
+        "Residential Address",
+        "Social Security Numbers",
+        "VP Corp",
+        "Warehouse Hardware Serial"
+      ],
+      "est_cost": 0.03254,
+      "est_cost_max": 0.04524,
+      "est_in": 2140,
+      "est_out": 2826
+    }
+  ],
+  "summary": {
+    "layer2": [
+      "Ollama · qwen2.5:3b",
+      "heuristics",
+      "spaCy NER"
+    ],
+    "leak_rate": 0.06097560975609756,
+    "overflag_rate": 0.21739130434782608,
+    "utility": null,
+    "hallucinated_placeholders": null,
+    "totals": {
+      "gold": 82,
+      "leaked": 5,
+      "flagged": 92,
+      "fp": 20,
+      "util_hit": 0,
+      "util_tot": 0,
+      "halluc": 0
+    }
+  }
+}

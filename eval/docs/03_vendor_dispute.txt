@@ -1,0 +1,17 @@
+Meeting notes — vendor dispute, Project Bluebird
+
+Attendees: Karen Osei (Operations), Liam Fitzgerald (Legal), Wen Zhao (Procurement)
+
+Summary
+Copperleaf Software Inc. has billed us twice for the Q2 license (invoice INV-88213). Karen confirmed the duplicate charge of $18,500 hit the corporate card ending in the full number 4111 1111 1111 1111 on May 3. Liam recommends we withhold the next payment until Copperleaf issues a credit memo.
+
+Wen noted that Copperleaf's account rep, Jordan Pike, has not responded since May 10. His number is +1 312 555 0199 and email jpike@copperleafsoftware.com.
+
+Background: Project Bluebird is our internal migration off the Copperleaf platform. If Copperleaf learns about Bluebird before contract renewal, we lose leverage. Keep the codename internal.
+
+Decisions
+- Withhold payment of the July invoice.
+- Liam to send a formal notice to Copperleaf's billing office at 500 Lakeshore Drive, Suite 1200, Chicago, IL 60611 by Friday.
+- Karen to file a chargeback with the bank, referencing routing number 071000013.
+
+Next meeting: Monday 10am.
